@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support - NobleKeys</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">🏠 Tenant Portal</a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="rent.html">Rent Details</a></li>
+                <li><a href="maintenance.html">Maintenance</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="text-center mb-3">
+            <i class="fas fa-headset" style="font-size: 2.5rem; color: #667eea; margin-bottom: 1rem;"></i>
+            <h1>Contact Support</h1>
+            <p>Get in touch with our NobleKeys support team</p>
+        </div>
+
+        <!-- Contact Options -->
+        <div class="grid grid-3 mb-3">
+            <div class="card text-center">
+                <i class="fas fa-phone" style="font-size: 2rem; color: #48bb78; margin-bottom: 1rem;"></i>
+                <h3>Phone Support</h3>
+                <p><strong>+254 700 123 456</strong></p>
+                <p>Mon-Fri: 8AM-6PM<br>Sat: 9AM-2PM</p>
+                <button class="btn btn-success" onclick="window.location.href='tel:+254700123456'">Call Now</button>
+            </div>
+            
+            <div class="card text-center">
+                <i class="fas fa-envelope" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+                <h3>Email Support</h3>
+                <p><strong>support@noblekeys.com</strong></p>
+                <p>Response within 24 hours</p>
+                <button class="btn btn-primary" onclick="window.location.href='mailto:support@noblekeys.com'">Send Email</button>
+            </div>
+            
+            <div class="card text-center">
+                <i class="fas fa-comments" style="font-size: 2rem; color: #9f7aea; margin-bottom: 1rem;"></i>
+                <h3>Live Chat</h3>
+                <p><strong>Available 24/7</strong></p>
+                <p>Instant support online</p>
+                <button class="btn" style="background: #9f7aea; color: white;" onclick="openLiveChat()">Start Chat</button>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-paper-plane"></i> Send us a Message</h3>
+            </div>
+            <form id="contactForm">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" required>
+                        <option value="">Select a topic</option>
+                        <option value="rent">Rent & Payments</option>
+                        <option value="maintenance">Maintenance Issues</option>
+                        <option value="lease">Lease Questions</option>
+                        <option value="billing">Billing Inquiries</option>
+                        <option value="complaint">Complaint</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Priority Level</label>
+                    <select id="priority">
+                        <option value="low">Low - General inquiry</option>
+                        <option value="medium">Medium - Needs attention</option>
+                        <option value="high">High - Urgent matter</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Please describe your inquiry or issue in detail..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+
+        <!-- Emergency Contact -->
+        <div class="card" style="background: #fef5e7; border-left: 4px solid #f6ad55;">
+            <div class="card-header">
+                <h3 style="color: #c05621;"><i class="fas fa-exclamation-triangle"></i> Emergency Contact</h3>
+            </div>
+            <p><strong>For urgent maintenance emergencies (water leaks, electrical issues, security concerns):</strong></p>
+            <p style="font-size: 1.2rem; color: #c05621;"><strong>Emergency Hotline: +254 700 999 888</strong></p>
+            <p>Available 24/7 for true emergencies only</p>
+        </div>
+
+        <!-- Office Information -->
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> Office Location</h3>
+                </div>
+                <p><strong>NobleKeys Property Management</strong></p>
+                <p>123 Business District<br>
+                Nairobi, Kenya<br>
+                P.O. Box 12345-00100</p>
+                
+                <p><strong>Office Hours:</strong><br>
+                Monday - Friday: 8:00 AM - 6:00 PM<br>
+                Saturday: 9:00 AM - 2:00 PM<br>
+                Sunday: Closed</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-users"></i> Management Team</h3>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong>Property Manager:</strong><br>
+                    Sarah Kimani<br>
+                    <a href="mailto:sarah@noblekeys.com">sarah@noblekeys.com</a>
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <strong>Maintenance Coordinator:</strong><br>
+                    James Mwangi<br>
+                    <a href="mailto:maintenance@noblekeys.com">maintenance@noblekeys.com</a>
+                </div>
+                
+                <div>
+                    <strong>Accounts Manager:</strong><br>
+                    Grace Wanjiku<br>
+                    <a href="mailto:accounts@noblekeys.com">accounts@noblekeys.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load user data for contact form
+        document.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('currentUser');
+            if (userData) {
+                const user = JSON.parse(userData);
+                document.getElementById('name').value = user.name;
+                document.getElementById('email').value = user.email;
+            }
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                priority: document.getElementById('priority').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Simulate form submission
+            alert('Thank you for your message! We will respond within 24 hours. A confirmation email has been sent to ' + formData.email);
+            this.reset();
+            
+            // Reload user data
+            const userData = localStorage.getItem('currentUser');
+            if (userData) {
+                const user = JSON.parse(userData);
+                document.getElementById('name').value = user.name;
+                document.getElementById('email').value = user.email;
+            }
+        });
+
+        function openLiveChat() {
+            alert('Live chat feature would open here. In a real application, this would connect to a chat service like Intercom, Zendesk, or custom chat solution.');
+        }
+    </script>
+</body>
+</html>

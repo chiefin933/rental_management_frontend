@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - NobleKeys</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .notifications-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .notification-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .notification-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .notification-item.unread {
+            border-left: 4px solid #667eea;
+            background-color: #f7fafc;
+        }
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .notification-type {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        .filter-tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">🏠 NobleKeys</a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="rent.html">Rent Details</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="notifications.html" class="active">Notifications</a></li>
+                <li><a href="maintenance.html">Maintenance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="notifications-container">
+        <div class="text-center mb-3">
+            <h1><i class="fas fa-bell"></i> Notifications</h1>
+            <p>Stay updated with important messages and reminders</p>
+        </div>
+
+        <!-- Notification Actions -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <div class="flex justify-between align-center">
+                    <h3>Notification Center</h3>
+                    <div>
+                        <button class="btn btn-sm btn-secondary" onclick="markAllAsRead()">
+                            <i class="fas fa-check-double"></i> Mark All Read
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="clearAll()">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterNotifications('all')">All</button>
+            <button class="filter-tab" onclick="filterNotifications('unread')">Unread</button>
+            <button class="filter-tab" onclick="filterNotifications('rent')">Rent</button>
+            <button class="filter-tab" onclick="filterNotifications('maintenance')">Maintenance</button>
+            <button class="filter-tab" onclick="filterNotifications('system')">System</button>
+        </div>
+
+        <!-- Notifications List -->
+        <div id="notificationsList">
+            <!-- Rent Notifications -->
+            <div class="notification-item unread" data-type="rent" data-id="1">
+                <div class="notification-header">
+                    <div class="notification-type">
+                        <i class="fas fa-dollar-sign" style="color: #f56565;"></i>
+                        <strong>Rent Reminder</strong>
+                    </div>
+                    <div class="notification-actions">
+                        <span class="link-muted">2 hours ago</span>
+                        <button class="btn btn-sm" onclick="markAsRead(1)">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm" onclick="deleteNotification(1)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p>Your rent payment of $1,200.00 is due in 3 days (January 1, 2025). 
+                   <a href="payment.html">Pay now</a> to avoid late fees.</p>
+            </div>
+
+            <div class="notification-item" data-type="maintenance" data-id="2">
+                <div class="notification-header">
+                    <div class="notification-type">
+                        <i class="fas fa-tools" style="color: #48bb78;"></i>
+                        <strong>Maintenance Update</strong>
+                    </div>
+                    <div class="notification-actions">
+                        <span class="link-muted">1 day ago</span>
+                        <button class="btn btn-sm" onclick="markAsRead(2)">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm" onclick="deleteNotification(2)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p>Your AC repair request has been completed. The technician has left a completion report. 
+                   <a href="maintenance.html">View details</a></p>
+            </div>
+
+            <div class="notification-item unread" data-type="system" data-id="3">
+                <div class="notification-header">
+                    <div class="notification-type">
+                        <i class="fas fa-exclamation-triangle" style="color: #ed8936;"></i>
+                        <strong>Building Notice</strong>
+                    </div>
+                    <div class="notification-actions">
+                        <span class="link-muted">2 days ago</span>
+                        <button class="btn btn-sm" onclick="markAsRead(3)">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm" onclick="deleteNotification(3)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p>Scheduled building maintenance on December 30, 2024 from 9:00 AM to 3:00 PM. 
+                   Water service may be temporarily interrupted.</p>
+            </div>
+
+            <div class="notification-item" data-type="rent" data-id="4">
+                <div class="notification-header">
+                    <div class="notification-type">
+                        <i class="fas fa-check-circle" style="color: #48bb78;"></i>
+                        <strong>Payment Confirmed</strong>
+                    </div>
+                    <div class="notification-actions">
+                        <span class="link-muted">3 days ago</span>
+                        <button class="btn btn-sm" onclick="markAsRead(4)">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm" onclick="deleteNotification(4)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p>Your December rent payment of $1,200.00 has been successfully processed. 
+                   <a href="rent.html">View receipt</a></p>
+            </div>
+
+            <div class="notification-item unread" data-type="system" data-id="5">
+                <div class="notification-header">
+                    <div class="notification-type">
+                        <i class="fas fa-file-contract" style="color: #667eea;"></i>
+                        <strong>Lease Renewal</strong>
+                    </div>
+                    <div class="notification-actions">
+                        <span class="link-muted">1 week ago</span>
+                        <button class="btn btn-sm" onclick="markAsRead(5)">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm" onclick="deleteNotification(5)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p>Your lease renewal period begins soon. Review your renewal options and submit your decision by November 1, 2024. 
+                   <a href="lease.html">View lease details</a></p>
+            </div>
+
+            <div class="notification-item" data-type="maintenance" data-id="6">
+                <div class="notification-header">
+                    <div class="notification-type">
+                        <i class="fas fa-calendar-check" style="color: #667eea;"></i>
+                        <strong>Maintenance Scheduled</strong>
+                    </div>
+                    <div class="notification-actions">
+                        <span class="link-muted">1 week ago</span>
+                        <button class="btn btn-sm" onclick="markAsRead(6)">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm" onclick="deleteNotification(6)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p>Your AC repair has been scheduled for December 25, 2024 between 10:00 AM - 2:00 PM. 
+                   Please ensure someone is available to provide access.</p>
+            </div>
+
+            <div class="notification-item" data-type="system" data-id="7">
+                <div class="notification-header">
+                    <div class="notification-type">
+                        <i class="fas fa-user-plus" style="color: #48bb78;"></i>
+                        <strong>Welcome</strong>
+                    </div>
+                    <div class="notification-actions">
+                        <span class="link-muted">2 weeks ago</span>
+                        <button class="btn btn-sm" onclick="markAsRead(7)">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm" onclick="deleteNotification(7)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p>Welcome to NobleKeys! Your tenant portal account has been successfully created. 
+                   <a href="profile.html">Complete your profile</a> to get started.</p>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center" style="display: none; padding: 3rem;">
+            <i class="fas fa-bell-slash" style="font-size: 3rem; color: #a0aec0; margin-bottom: 1rem;"></i>
+            <h3>No notifications found</h3>
+            <p>You're all caught up! Check back later for new updates.</p>
+        </div>
+    </div>
+
+    <script>
+        let notifications = [];
+
+        function initializeNotifications() {
+            const notificationElements = document.querySelectorAll('.notification-item');
+            notifications = Array.from(notificationElements).map(el => ({
+                id: parseInt(el.dataset.id),
+                type: el.dataset.type,
+                read: !el.classList.contains('unread'),
+                element: el
+            }));
+        }
+
+        function filterNotifications(filter) {
+            // Update active tab
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter notifications
+            const notificationElements = document.querySelectorAll('.notification-item');
+            let visibleCount = 0;
+
+            notificationElements.forEach(notification => {
+                const type = notification.dataset.type;
+                const isUnread = notification.classList.contains('unread');
+                let shouldShow = false;
+
+                switch(filter) {
+                    case 'all':
+                        shouldShow = true;
+                        break;
+                    case 'unread':
+                        shouldShow = isUnread;
+                        break;
+                    default:
+                        shouldShow = type === filter;
+                }
+
+                notification.style.display = shouldShow ? 'block' : 'none';
+                if (shouldShow) visibleCount++;
+            });
+
+            // Show empty state if no notifications
+            document.getElementById('emptyState').style.display = 
+                visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function markAsRead(id) {
+            const notification = document.querySelector(`[data-id="${id}"]`);
+            if (notification) {
+                notification.classList.remove('unread');
+                updateNotificationCount();
+            }
+        }
+
+        function markAllAsRead() {
+            document.querySelectorAll('.notification-item.unread').forEach(notification => {
+                notification.classList.remove('unread');
+            });
+            updateNotificationCount();
+        }
+
+        function deleteNotification(id) {
+            const notification = document.querySelector(`[data-id="${id}"]`);
+            if (notification && confirm('Delete this notification?')) {
+                notification.remove();
+                updateNotificationCount();
+                
+                // Check if we need to show empty state
+                const remainingNotifications = document.querySelectorAll('.notification-item');
+                if (remainingNotifications.length === 0) {
+                    document.getElementById('emptyState').style.display = 'block';
+                }
+            }
+        }
+
+        function clearAll() {
+            if (confirm('Are you sure you want to clear all notifications?')) {
+                document.querySelectorAll('.notification-item').forEach(notification => {
+                    notification.remove();
+                });
+                document.getElementById('emptyState').style.display = 'block';
+                updateNotificationCount();
+            }
+        }
+
+        function updateNotificationCount() {
+            const unreadCount = document.querySelectorAll('.notification-item.unread').length;
+            // Update notification badge in navigation if it exists
+            const badge = document.querySelector('.notification-badge');
+            if (badge) {
+                badge.textContent = unreadCount;
+                badge.style.display = unreadCount > 0 ? 'inline' : 'none';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNotifications();
+            updateNotificationCount();
+        });
+    </script>
+</body>
+</html>

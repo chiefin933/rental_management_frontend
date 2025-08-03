@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rent Details - Rental System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">🏠 Tenant Portal</a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="rent.html">Rent Details</a></li>
+                <li><a href="maintenance.html">Maintenance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="text-center mb-3">
+            <i class="fas fa-dollar-sign" style="font-size: 2.5rem; color: #667eea; margin-bottom: 1rem;"></i>
+            <h1>My Rent Details</h1>
+            <p>View your rent information, payment history, and upcoming due dates.</p>
+        </div>
+
+        <!-- Current Rent Info -->
+        <div class="grid grid-2 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-home"></i> Current Rental</h3>
+                </div>
+                <div>
+                    <p><strong>Property:</strong> Apartment Complex A</p>
+                    <p><strong>Unit:</strong> 4B</p>
+                    <p><strong>Address:</strong> 123 Main Street, City</p>
+                    <p><strong>Lease Start:</strong> January 1, 2024</p>
+                    <p><strong>Lease End:</strong> December 31, 2024</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-calculator"></i> Rent Breakdown</h3>
+                </div>
+                <div>
+                    <p><strong>Base Rent:</strong> $1,100.00</p>
+                    <p><strong>Utilities:</strong> $50.00</p>
+                    <p><strong>Parking:</strong> $25.00</p>
+                    <p><strong>Pet Fee:</strong> $25.00</p>
+                    <hr style="margin: 1rem 0;">
+                    <p><strong>Total Monthly:</strong> <span style="color: #667eea; font-size: 1.2rem;">$1,200.00</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Status -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3><i class="fas fa-calendar-check"></i> Payment Status</h3>
+            </div>
+            <div class="grid grid-3">
+                <div class="text-center">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; color: #48bb78; margin-bottom: 0.5rem;"></i>
+                    <h4>Current Month</h4>
+                    <p>December 2024</p>
+                    <span class="status status-active">Paid</span>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-clock" style="font-size: 2rem; color: #f56565; margin-bottom: 0.5rem;"></i>
+                    <h4>Next Payment</h4>
+                    <p>January 1, 2025</p>
+                    <span class="status status-pending">Due in 5 days</span>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-dollar-sign" style="font-size: 2rem; color: #667eea; margin-bottom: 0.5rem;"></i>
+                    <h4>Amount Due</h4>
+                    <p>$1,200.00</p>
+                    <button class="btn btn-primary" style="width: auto; padding: 0.5rem 1rem;">Pay Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment History -->
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3><i class="fas fa-history"></i> Payment History</h3>
+                <button id="downloadExcel" class="btn btn-success" style="width: auto; padding: 0.5rem 1rem;">
+                    <i class="fas fa-file-excel"></i> Download Excel Report
+                </button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Due Date</th>
+                        <th>Paid Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>December 2024</td>
+                        <td>Dec 1, 2024</td>
+                        <td>Nov 28, 2024</td>
+                        <td>$1,200.00</td>
+                        <td><span class="status status-active">Paid</span></td>
+                        <td><a href="#" style="color: #667eea;"><i class="fas fa-download"></i> Download</a></td>
+                    </tr>
+                    <tr>
+                        <td>November 2024</td>
+                        <td>Nov 1, 2024</td>
+                        <td>Oct 30, 2024</td>
+                        <td>$1,200.00</td>
+                        <td><span class="status status-active">Paid</span></td>
+                        <td><a href="#" style="color: #667eea;"><i class="fas fa-download"></i> Download</a></td>
+                    </tr>
+                    <tr>
+                        <td>October 2024</td>
+                        <td>Oct 1, 2024</td>
+                        <td>Oct 3, 2024</td>
+                        <td>$1,200.00</td>
+                        <td><span class="status status-overdue">Late</span></td>
+                        <td><a href="#" style="color: #667eea;"><i class="fas fa-download"></i> Download</a></td>
+                    </tr>
+                    <tr>
+                        <td>September 2024</td>
+                        <td>Sep 1, 2024</td>
+                        <td>Aug 29, 2024</td>
+                        <td>$1,200.00</td>
+                        <td><span class="status status-active">Paid</span></td>
+                        <td><a href="#" style="color: #667eea;"><i class="fas fa-download"></i> Download</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+            </div>
+            <div class="grid grid-2">
+                <button class="btn btn-primary">
+                    <i class="fas fa-credit-card"></i> Make Payment
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-file-alt"></i> View Lease Agreement
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Request Payment Extension
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i> Payment Support
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-credit-card"></i> Secure Payment</h3>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="payment-summary">
+                    <h4>Payment Summary</h4>
+                    <div class="payment-item">
+                        <span>Rent for January 2025</span>
+                        <span>$1,200.00</span>
+                    </div>
+                    <div class="payment-total">
+                        <strong>Total: $1,200.00</strong>
+                    </div>
+                </div>
+                
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="card-element">Credit or Debit Card</label>
+                        <div id="card-element" class="stripe-element">
+                            <!-- Stripe Elements will create form elements here -->
+                        </div>
+                        <div id="card-errors" role="alert"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cardholder-name">Cardholder Name</label>
+                        <input type="text" id="cardholder-name" class="form-control" placeholder="Full name on card" required>
+                    </div>
+                    
+                    <div class="payment-buttons">
+                        <button type="button" id="cancelPayment" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" id="submit-payment" class="btn btn-primary">
+                            <span id="button-text">Pay $1,200.00</span>
+                            <div id="spinner" class="spinner" style="display: none;"></div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content success-modal">
+            <div class="modal-body text-center">
+                <i class="fas fa-check-circle" style="font-size: 4rem; color: #48bb78; margin-bottom: 1rem;"></i>
+                <h3>Payment Successful!</h3>
+                <p>Your rent payment of $1,200.00 has been processed successfully.</p>
+                <p><strong>Transaction ID:</strong> <span id="transactionId"></span></p>
+                <button id="closeSuccess" class="btn btn-primary">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: #667eea;
+        }
+        
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #a0aec0;
+        }
+        
+        .close:hover {
+            color: #667eea;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .payment-summary {
+            background-color: #f7fafc;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .payment-total {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .stripe-element {
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background-color: white;
+        }
+        
+        .stripe-element.StripeElement--focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        #card-errors {
+            color: #f56565;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .payment-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .success-modal {
+            text-align: center;
+        }
+        
+        .success-modal .modal-body {
+            padding: 2rem;
+        }
+    </style>
+
+    <script>
+        // Get current user data (in real app, this would come from session/API)
+        function getCurrentUser() {
+            // In a real application, this would fetch from session storage, API, or database
+            // For now, we'll use localStorage to simulate user session
+            const userData = localStorage.getItem('currentUser');
+            if (userData) {
+                return JSON.parse(userData);
+            }
+            // Default fallback data
+            return {
+                name: 'Current Tenant',
+                property: 'Apartment Complex A',
+                unit: '4B',
+                address: '123 Main Street, City',
+                leaseStart: 'January 1, 2024',
+                leaseEnd: 'December 31, 2024'
+            };
+        }
+
+        // Excel download functionality
+        function downloadRentReport() {
+            // Get tenant information from current user session
+            const tenantData = getCurrentUser();
+
+            // Get payment history data from the table
+            const paymentHistory = [
+                ['Month', 'Due Date', 'Paid Date', 'Amount', 'Status'],
+                ['December 2024', 'Dec 1, 2024', 'Nov 28, 2024', '$1,200.00', 'Paid'],
+                ['November 2024', 'Nov 1, 2024', 'Oct 30, 2024', '$1,200.00', 'Paid'],
+                ['October 2024', 'Oct 1, 2024', 'Oct 3, 2024', '$1,200.00', 'Late'],
+                ['September 2024', 'Sep 1, 2024', 'Aug 29, 2024', '$1,200.00', 'Paid']
+            ];
+
+            // Create rent breakdown data
+            const rentBreakdown = [
+                ['Rent Component', 'Amount'],
+                ['Base Rent', '$1,100.00'],
+                ['Utilities', '$50.00'],
+                ['Parking', '$25.00'],
+                ['Pet Fee', '$25.00'],
+                ['Total Monthly', '$1,200.00']
+            ];
+
+            // Create tenant info data
+            const tenantInfo = [
+                ['Tenant Information', ''],
+                ['Name', tenantData.name],
+                ['Property', tenantData.property],
+                ['Unit', tenantData.unit],
+                ['Address', tenantData.address],
+                ['Lease Start', tenantData.leaseStart],
+                ['Lease End', tenantData.leaseEnd]
+            ];
+
+            // Create workbook
+            const wb = XLSX.utils.book_new();
+
+            // Create worksheets
+            const wsPaymentHistory = XLSX.utils.aoa_to_sheet(paymentHistory);
+            const wsRentBreakdown = XLSX.utils.aoa_to_sheet(rentBreakdown);
+            const wsTenantInfo = XLSX.utils.aoa_to_sheet(tenantInfo);
+
+            // Style the headers
+            const headerStyle = {
+                font: { bold: true, color: { rgb: "FFFFFF" } },
+                fill: { fgColor: { rgb: "667eea" } },
+                alignment: { horizontal: "center" }
+            };
+
+            // Add worksheets to workbook
+            XLSX.utils.book_append_sheet(wb, wsTenantInfo, "Tenant Information");
+            XLSX.utils.book_append_sheet(wb, wsRentBreakdown, "Rent Breakdown");
+            XLSX.utils.book_append_sheet(wb, wsPaymentHistory, "Payment History");
+
+            // Generate filename with current date
+            const currentDate = new Date().toISOString().split('T')[0];
+            const filename = `NobleKeys_Rent_Report_${tenantData.name.replace(' ', '_')}_${currentDate}.xlsx`;
+
+            // Download the file
+            XLSX.writeFile(wb, filename);
+        }
+
+        // Add event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Excel download button
+            document.getElementById('downloadExcel').addEventListener('click', function(e) {
+                e.preventDefault();
+                downloadRentReport();
+            });
+
+            // Other button interactions
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.textContent.includes('Pay Now') || this.textContent.includes('Make Payment')) {
+                        e.preventDefault();
+                        alert('Payment gateway would open here. This is a demo.');
+                    } else if (this.textContent.includes('Download') && !this.textContent.includes('Excel')) {
+                        e.preventDefault();
+                        alert('Receipt download would start here. This is a demo.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

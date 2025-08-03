@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lease Documents - NobleKeys</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .lease-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .document-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .document-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .document-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .document-info {
+            flex: 1;
+        }
+        .document-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .lease-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .lease-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">🏠 NobleKeys</a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="rent.html">Rent Details</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="lease.html" class="active">Lease</a></li>
+                <li><a href="maintenance.html">Maintenance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="lease-container">
+        <div class="text-center mb-3">
+            <h1><i class="fas fa-file-contract"></i> Lease Documents</h1>
+            <p>Access and manage your lease agreement and related documents</p>
+        </div>
+
+        <!-- Lease Summary -->
+        <div class="lease-summary">
+            <h2>Current Lease Agreement</h2>
+            <div class="lease-details">
+                <div>
+                    <h4>Property</h4>
+                    <p>Apartment Complex A - Unit 4B</p>
+                </div>
+                <div>
+                    <h4>Lease Term</h4>
+                    <p>12 months (Jan 1, 2024 - Dec 31, 2024)</p>
+                </div>
+                <div>
+                    <h4>Monthly Rent</h4>
+                    <p>$1,200.00</p>
+                </div>
+                <div>
+                    <h4>Security Deposit</h4>
+                    <p>$1,200.00</p>
+                </div>
+                <div>
+                    <h4>Lease Status</h4>
+                    <p><span class="status status-active">Active</span></p>
+                </div>
+                <div>
+                    <h4>Renewal Date</h4>
+                    <p>Nov 1, 2024</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document Categories -->
+        <div class="grid grid-2 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-file-contract"></i> Lease Agreement</h3>
+                </div>
+                <div class="document-item">
+                    <div class="document-header">
+                        <div class="document-info">
+                            <h4>Original Lease Agreement</h4>
+                            <p class="link-muted">Signed: January 1, 2024</p>
+                            <p class="link-muted">File size: 2.3 MB</p>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDocument('lease-agreement.pdf')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadDocument('lease-agreement.pdf')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="document-item">
+                    <div class="document-header">
+                        <div class="document-info">
+                            <h4>Lease Amendment #1</h4>
+                            <p class="link-muted">Signed: June 15, 2024</p>
+                            <p class="link-muted">File size: 1.1 MB</p>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDocument('lease-amendment-1.pdf')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadDocument('lease-amendment-1.pdf')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-clipboard-list"></i> Property Documents</h3>
+                </div>
+                <div class="document-item">
+                    <div class="document-header">
+                        <div class="document-info">
+                            <h4>Move-in Inspection Report</h4>
+                            <p class="link-muted">Created: January 1, 2024</p>
+                            <p class="link-muted">File size: 3.7 MB</p>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDocument('move-in-inspection.pdf')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadDocument('move-in-inspection.pdf')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="document-item">
+                    <div class="document-header">
+                        <div class="document-info">
+                            <h4>Property Rules & Regulations</h4>
+                            <p class="link-muted">Updated: March 1, 2024</p>
+                            <p class="link-muted">File size: 0.8 MB</p>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDocument('property-rules.pdf')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadDocument('property-rules.pdf')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insurance & Legal -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-shield-alt"></i> Insurance & Legal Documents</h3>
+            </div>
+            <div class="grid grid-2">
+                <div class="document-item">
+                    <div class="document-header">
+                        <div class="document-info">
+                            <h4>Renter's Insurance Policy</h4>
+                            <p class="link-muted">Policy #: INS-2024-001</p>
+                            <p class="link-muted">Expires: December 31, 2024</p>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDocument('insurance-policy.pdf')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadDocument('insurance-policy.pdf')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="document-item">
+                    <div class="document-header">
+                        <div class="document-info">
+                            <h4>Security Deposit Receipt</h4>
+                            <p class="link-muted">Amount: $1,200.00</p>
+                            <p class="link-muted">Date: January 1, 2024</p>
+                        </div>
+                        <div class="document-actions">
+                            <button class="btn btn-sm btn-primary" onclick="viewDocument('security-deposit.pdf')">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="downloadDocument('security-deposit.pdf')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lease Renewal -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-calendar-plus"></i> Lease Renewal</h3>
+            </div>
+            <div class="alert alert-info">
+                <strong>Renewal Notice:</strong> Your lease renewal period begins on November 1, 2024. 
+                You can start the renewal process 60 days before your lease expires.
+            </div>
+            <div class="text-center">
+                <button class="btn btn-primary" onclick="startRenewal()">
+                    <i class="fas fa-file-signature"></i> Start Lease Renewal Process
+                </button>
+                <button class="btn btn-secondary" onclick="downloadRenewalForm()">
+                    <i class="fas fa-download"></i> Download Renewal Form
+                </button>
+            </div>
+        </div>
+
+        <!-- Document Request -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-envelope"></i> Request Additional Documents</h3>
+            </div>
+            <p>Need a specific document or have questions about your lease? Contact our leasing office.</p>
+            <div class="text-center">
+                <a href="contact.html" class="btn btn-secondary">
+                    <i class="fas fa-phone"></i> Contact Leasing Office
+                </a>
+                <button class="btn btn-secondary" onclick="requestDocument()">
+                    <i class="fas fa-file-plus"></i> Request Document
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function viewDocument(filename) {
+            // Simulate document viewing
+            alert(`Opening ${filename} in document viewer...`);
+            // In a real application, this would open a PDF viewer or new tab
+        }
+
+        function downloadDocument(filename) {
+            // Simulate document download
+            alert(`Downloading ${filename}...`);
+            // In a real application, this would trigger a file download
+        }
+
+        function startRenewal() {
+            const currentDate = new Date();
+            const renewalDate = new Date('2024-11-01');
+            
+            if (currentDate < renewalDate) {
+                alert('Lease renewal process will be available starting November 1, 2024.');
+            } else {
+                alert('Starting lease renewal process...');
+                // In a real application, this would redirect to a renewal form
+            }
+        }
+
+        function downloadRenewalForm() {
+            alert('Downloading lease renewal form...');
+            // In a real application, this would download the renewal form
+        }
+
+        function requestDocument() {
+            const documentType = prompt('What type of document would you like to request?');
+            if (documentType) {
+                alert(`Document request for "${documentType}" has been submitted. You will receive an email confirmation shortly.`);
+            }
+        }
+
+        // Load user data and customize lease information
+        document.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('currentUser');
+            if (userData) {
+                const user = JSON.parse(userData);
+                // Update lease information based on user data
+                console.log('User data loaded for lease documents');
+            }
+        });
+    </script>
+</body>
+</html>

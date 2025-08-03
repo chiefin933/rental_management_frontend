@@ -1,0 +1,96 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NobleKeys - Tenant Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mb-3">
+            <i class="fas fa-sign-in-alt" style="font-size: 2.5rem; color: #667eea; margin-bottom: 1rem;"></i>
+            <h1>NobleKeys Tenant Login</h1>
+            <p>Sign in to access your NobleKeys dashboard and services.</p>
+        </div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="form-group">
+                <label style="display: flex; align-items: center; font-weight: normal;">
+                    <input type="checkbox" id="remember" name="remember" style="width: auto; margin-right: 0.5rem;">
+                    Remember me for 30 days
+                </label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+        
+        <div class="text-center mt-2">
+            <p><a href="#" style="color: #667eea;">Forgot your password?</a></p>
+            <p>Don't have an account? <a href="register.html">Register here</a></p>
+            <p><a href="index.html" class="link-muted">← Back to Home</a></p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields.');
+                return;
+            }
+            
+            // Extract name from email for demo purposes
+            // In real app, this would come from server authentication
+            const userName = extractNameFromEmail(email);
+            
+            // Store user session data
+            const userData = {
+                name: userName,
+                email: email,
+                property: 'Apartment Complex A',
+                unit: '4B',
+                address: '123 Main Street, City',
+                leaseStart: 'January 1, 2024',
+                leaseEnd: 'December 31, 2024',
+                loginTime: new Date().toISOString()
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            localStorage.setItem('isLoggedIn', 'true');
+            
+            // Simulate login success
+            alert(`Welcome ${userName}! Redirecting to dashboard...`);
+            window.location.href = 'dashboard.html';
+        });
+        
+        function extractNameFromEmail(email) {
+            // Extract name from email (before @ symbol)
+            const namePart = email.split('@')[0];
+            // Convert to proper case (capitalize first letter of each word)
+            return namePart.split(/[._-]/).map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+            ).join(' ');
+        }
+    </script>
+</body>
+</html>

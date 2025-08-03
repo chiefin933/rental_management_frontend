@@ -1,0 +1,155 @@
+<!-- register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NobleKeys - Tenant Registration</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="text-center mb-3">
+      <i class="fas fa-user-plus" style="font-size: 2.5rem; color: #667eea; margin-bottom: 1rem;"></i>
+      <h1>Tenant Registration</h1>
+      <p>Register as a tenant</p>
+    </div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="firstName"><i class="fas fa-user"></i> First Name</label>
+        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="lastName"><i class="fas fa-user"></i> Last Name</label>
+        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="username"><i class="fas fa-user-tag"></i> Username</label>
+        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="employeeId"><i class="fas fa-id-card"></i> Employee ID (Optional)</label>
+        <input type="text" id="employeeId" name="employeeId" placeholder="Enter employee ID (if available)">
+      </div>
+
+      <div class="form-group">
+        <label for="password"><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+      </div>
+
+      <div class="form-group">
+        <label style="display: flex; align-items: center; font-weight: normal;">
+          <input type="checkbox" id="terms" name="terms" required style="width: auto; margin-right: 0.5rem;">
+          I agree to the <a href="#" style="color: #667eea;">Terms of Service</a> and <a href="#" style="color: #667eea;">Privacy Policy</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+    </form>
+
+    <div class="text-center mt-2">
+      <p>Already have an account? <a href="login.html">Sign in here</a></p>
+      <p><a href="index.html" class="link-muted">← Back to Home</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+
+      if (!terms) {
+        alert('Please accept the Terms of Service and Privacy Policy.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+
+      if (password.length < 8) {
+        alert('Password must be at least 8 characters with uppercase, lowercase, number, and symbol.');
+        return;
+      }
+
+      // Format phone number to international format (example: add +254 if missing)
+      let phoneValue = document.getElementById('phone').value;
+      if (!phoneValue.startsWith('+')) {
+        if (phoneValue.startsWith('0')) {
+          phoneValue = '+254' + phoneValue.substring(1);
+        } else {
+          phoneValue = '+' + phoneValue;
+        }
+      }
+      const formData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        username: document.getElementById('username').value,
+        email: document.getElementById('email').value,
+        phone: phoneValue,
+        password: password
+      };
+
+      const submitBtn = document.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+      submitBtn.disabled = true;
+
+      fetch('http://localhost:5000/api/auth/register-tenant', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+        .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              alert('Registration successful!');
+              window.location.href = 'login.html';
+            } else {
+              let errorMsg = data.message || 'Invalid input';
+              if (data.errors && Array.isArray(data.errors)) {
+                errorMsg += '\\n' + data.errors.map(e => e.msg).join('\\n');
+              }
+              alert('Registration failed: ' + errorMsg);
+            }
+          })
+        .catch(error => {
+          console.error('Registration error:', error);
+          alert('Registration failed: Network or server error.');
+        })
+        .finally(() => {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>

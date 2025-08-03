@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance & Services - NobleKeys</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .payment-option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .payment-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+        .payment-option.selected {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        .payment-logo {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #000;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .priority-high { color: #e53e3e; }
+        .priority-medium { color: #dd6b20; }
+        .priority-low { color: #38a169; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">🏠 Tenant Portal</a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="rent.html">Rent Details</a></li>
+                <li><a href="maintenance.html" class="active">Maintenance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="text-center mb-3">
+            <i class="fas fa-tools" style="font-size: 2.5rem; color: #667eea; margin-bottom: 1rem;"></i>
+            <h1>Maintenance & Services</h1>
+            <p>Manage maintenance requests, payments, and tenant services</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-3 mb-3">
+            <div class="card text-center">
+                <i class="fas fa-wrench" style="font-size: 2rem; color: #e53e3e; margin-bottom: 1rem;"></i>
+                <h3>Report Issue</h3>
+                <p>Submit a maintenance request</p>
+                <button class="btn btn-primary" onclick="openMaintenanceModal()">Report Now</button>
+            </div>
+            
+            <div class="card text-center">
+                <i class="fas fa-credit-card" style="font-size: 2rem; color: #48bb78; margin-bottom: 1rem;"></i>
+                <h3>Make Payment</h3>
+                <p>Pay rent using mobile money</p>
+                <button class="btn btn-success" onclick="openPaymentModal()">Pay Now</button>
+            </div>
+            
+            <div class="card text-center">
+                <i class="fas fa-file-contract" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+                <h3>Lease Agreement</h3>
+                <p>View your lease document</p>
+                <button class="btn btn-secondary" onclick="viewLeaseAgreement()">View Lease</button>
+            </div>
+        </div>
+
+        <!-- Payment Extension & Support -->
+        <div class="grid grid-2 mb-3">
+            <div class="card text-center">
+                <i class="fas fa-calendar-plus" style="font-size: 2rem; color: #dd6b20; margin-bottom: 1rem;"></i>
+                <h3>Payment Extension</h3>
+                <p>Request additional time to pay rent</p>
+                <button class="btn" style="background: #dd6b20; color: white;" onclick="openExtensionModal()">Request Extension</button>
+            </div>
+            
+            <div class="card text-center">
+                <i class="fas fa-headset" style="font-size: 2rem; color: #9f7aea; margin-bottom: 1rem;"></i>
+                <h3>Payment Support</h3>
+                <p>Get help with payment issues</p>
+                <button class="btn" style="background: #9f7aea; color: white;" onclick="openSupportModal()">Get Support</button>
+            </div>
+        </div>
+
+        <!-- Current Maintenance Requests -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-list"></i> My Maintenance Requests</h3>
+            </div>
+            <div id="maintenanceList">
+                <div class="service-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4>Plumbing Issue - Kitchen Sink</h4>
+                            <p><strong>Submitted:</strong> Dec 20, 2024 | <strong>Priority:</strong> <span class="priority-high">High</span></p>
+                            <p>Kitchen sink is leaking and water pressure is very low.</p>
+                        </div>
+                        <span class="status status-pending">In Progress</span>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4>Air Conditioning Maintenance</h4>
+                            <p><strong>Submitted:</strong> Dec 15, 2024 | <strong>Priority:</strong> <span class="priority-medium">Medium</span></p>
+                            <p>AC unit making unusual noise and not cooling efficiently.</p>
+                        </div>
+                        <span class="status status-active">Completed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance Request Modal -->
+    <div id="maintenanceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('maintenanceModal')">&times;</span>
+            <h2><i class="fas fa-wrench"></i> Submit Maintenance Request</h2>
+            <form id="maintenanceForm">
+                <div class="form-group">
+                    <label for="issueType">Issue Type</label>
+                    <select id="issueType" required>
+                        <option value="">Select issue type</option>
+                        <option value="plumbing">Plumbing</option>
+                        <option value="electrical">Electrical</option>
+                        <option value="hvac">HVAC/Air Conditioning</option>
+                        <option value="appliances">Appliances</option>
+                        <option value="structural">Structural</option>
+                        <option value="security">Security</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Priority Level</label>
+                    <select id="priority" required>
+                        <option value="">Select priority</option>
+                        <option value="low">Low - Can wait a few days</option>
+                        <option value="medium">Medium - Should be fixed within 24-48 hours</option>
+                        <option value="high">High - Urgent, needs immediate attention</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location in Unit</label>
+                    <input type="text" id="location" placeholder="e.g., Kitchen, Bathroom, Living Room" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Detailed Description</label>
+                    <textarea id="description" placeholder="Please describe the issue in detail..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactTime">Best Time to Contact</label>
+                    <select id="contactTime">
+                        <option value="morning">Morning (8AM - 12PM)</option>
+                        <option value="afternoon">Afternoon (12PM - 5PM)</option>
+                        <option value="evening">Evening (5PM - 8PM)</option>
+                        <option value="anytime">Anytime</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+            <h2><i class="fas fa-credit-card"></i> Make Payment</h2>
+            
+            <div class="form-group">
+                <label>Select Payment Method</label>
+                <div class="payment-grid">
+                    <div class="payment-option" data-method="mpesa">
+                        <i class="fas fa-mobile-alt payment-logo" style="color: #00a651;"></i>
+                        <strong>M-Pesa</strong>
+                        <p>Pay via M-Pesa STK Push</p>
+                    </div>
+                    
+                    <div class="payment-option" data-method="coop">
+                        <i class="fas fa-university payment-logo" style="color: #1e40af;"></i>
+                        <strong>Co-op Bank</strong>
+                        <p>Mobile Banking</p>
+                    </div>
+                    
+                    <div class="payment-option" data-method="equity">
+                        <i class="fas fa-university payment-logo" style="color: #dc2626;"></i>
+                        <strong>Equity Bank</strong>
+                        <p>Eazzy Banking</p>
+                    </div>
+                    
+                    <div class="payment-option" data-method="family">
+                        <i class="fas fa-university payment-logo" style="color: #059669;"></i>
+                        <strong>Family Bank</strong>
+                        <p>Mobile Banking</p>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="paymentForm" style="display: none;">
+                <div class="form-group">
+                    <label for="amount">Amount (KSH)</label>
+                    <input type="number" id="amount" value="1200" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input type="tel" id="phoneNumber" placeholder="254XXXXXXXXX" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentFor">Payment For</label>
+                    <select id="paymentFor">
+                        <option value="rent">Monthly Rent</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="late_fee">Late Fee</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    <i class="fas fa-mobile-alt"></i> Send STK Push
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Extension Modal -->
+    <div id="extensionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('extensionModal')">&times;</span>
+            <h2><i class="fas fa-calendar-plus"></i> Request Payment Extension</h2>
+            <form id="extensionForm">
+                <div class="form-group">
+                    <label for="currentDue">Current Due Date</label>
+                    <input type="date" id="currentDue" value="2025-01-01" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requestedDate">Requested New Due Date</label>
+                    <input type="date" id="requestedDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reason">Reason for Extension</label>
+                    <textarea id="reason" placeholder="Please explain why you need an extension..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partialPayment">Can you make a partial payment?</label>
+                    <select id="partialPayment">
+                        <option value="no">No, I cannot make any payment now</option>
+                        <option value="yes">Yes, I can make a partial payment</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" style="background: #dd6b20; color: white; width: 100%;">Submit Extension Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="supportModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('supportModal')">&times;</span>
+            <h2><i class="fas fa-headset"></i> Payment Support</h2>
+            <form id="supportForm">
+                <div class="form-group">
+                    <label for="supportType">Type of Support Needed</label>
+                    <select id="supportType" required>
+                        <option value="">Select support type</option>
+                        <option value="payment_failed">Payment Failed</option>
+                        <option value="wrong_amount">Wrong Amount Charged</option>
+                        <option value="payment_not_reflected">Payment Not Reflected</option>
+                        <option value="refund_request">Refund Request</option>
+                        <option value="payment_method_issue">Payment Method Issue</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="transactionRef">Transaction Reference (if applicable)</label>
+                    <input type="text" id="transactionRef" placeholder="e.g., MPesa transaction code">
+                </div>
+                
+                <div class="form-group">
+                    <label for="supportDescription">Describe Your Issue</label>
+                    <textarea id="supportDescription" placeholder="Please provide details about your payment issue..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactPreference">Preferred Contact Method</label>
+                    <select id="contactPreference">
+                        <option value="phone">Phone Call</option>
+                        <option value="email">Email</option>
+                        <option value="sms">SMS</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" style="background: #9f7aea; color: white; width: 100%;">Submit Support Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lease Agreement Modal -->
+    <div id="leaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('leaseModal')">&times;</span>
+            <h2><i class="fas fa-file-contract"></i> Lease Agreement</h2>
+            <div style="text-align: center; margin: 2rem 0;">
+                <i class="fas fa-file-pdf" style="font-size: 4rem; color: #dc2626; margin-bottom: 1rem;"></i>
+                <h3>Your Lease Agreement</h3>
+                <p><strong>Property:</strong> Apartment Complex A, Unit 4B</p>
+                <p><strong>Lease Period:</strong> January 1, 2024 - December 31, 2024</p>
+                <p><strong>Monthly Rent:</strong> $1,200.00</p>
+                
+                <div style="margin: 2rem 0;">
+                    <button class="btn btn-primary" onclick="downloadLease()">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewLeaseOnline()">
+                        <i class="fas fa-eye"></i> View Online
+                    </button>
+                </div>
+                
+                <div style="background: #f7fafc; padding: 1rem; border-radius: 4px; text-align: left;">
+                    <h4>Lease Summary:</h4>
+                    <ul>
+                        <li>12-month lease agreement</li>
+                        <li>Security deposit: $1,200.00</li>
+                        <li>Pet policy: 1 pet allowed with $25/month fee</li>
+                        <li>Utilities: Tenant responsible for electricity</li>
+                        <li>Parking: 1 space included</li>
+                        <li>Renewal option available 60 days before expiry</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openMaintenanceModal() {
+            document.getElementById('maintenanceModal').style.display = 'block';
+        }
+
+        function openPaymentModal() {
+            document.getElementById('paymentModal').style.display = 'block';
+        }
+
+        function openExtensionModal() {
+            document.getElementById('extensionModal').style.display = 'block';
+        }
+
+        function openSupportModal() {
+            document.getElementById('supportModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Payment method selection
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const paymentForm = document.getElementById('paymentForm');
+
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    // Show payment form
+                    paymentForm.style.display = 'block';
+                    
+                    const method = this.dataset.method;
+                    updatePaymentForm(method);
+                });
+            });
+
+            // Form submissions
+            document.getElementById('maintenanceForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Maintenance request submitted successfully! You will receive a confirmation email shortly.');
+                closeModal('maintenanceModal');
+                this.reset();
+            });
+
+            document.getElementById('paymentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const phone = document.getElementById('phoneNumber').value;
+                alert(`STK Push sent to ${phone}. Please check your phone and enter your M-Pesa PIN to complete the payment.`);
+                closeModal('paymentModal');
+                this.reset();
+                paymentForm.style.display = 'none';
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+            });
+
+            document.getElementById('extensionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Payment extension request submitted successfully! You will receive a response within 24 hours.');
+                closeModal('extensionModal');
+                this.reset();
+            });
+
+            document.getElementById('supportForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Support request submitted successfully! Our team will contact you within 2 business hours.');
+                closeModal('supportModal');
+                this.reset();
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        function updatePaymentForm(method) {
+            const phoneInput = document.getElementById('phoneNumber');
+            const submitBtn = document.querySelector('#paymentForm button[type="submit"]');
+            
+            switch(method) {
+                case 'mpesa':
+                    phoneInput.placeholder = '254XXXXXXXXX (M-Pesa number)';
+                    submitBtn.innerHTML = '<i class="fas fa-mobile-alt"></i> Send M-Pesa STK Push';
+                    break;
+                case 'coop':
+                    phoneInput.placeholder = '254XXXXXXXXX (Co-op Bank mobile)';
+                    submitBtn.innerHTML = '<i class="fas fa-university"></i> Pay via Co-op Bank';
+                    break;
+                case 'equity':
+                    phoneInput.placeholder = '254XXXXXXXXX (Equity Bank mobile)';
+                    submitBtn.innerHTML = '<i class="fas fa-university"></i> Pay via Equity Bank';
+                    break;
+                case 'family':
+                    phoneInput.placeholder = '254XXXXXXXXX (Family Bank mobile)';
+                    submitBtn.innerHTML = '<i class="fas fa-university"></i> Pay via Family Bank';
+                    break;
+            }
+        }
+
+        function viewLeaseAgreement() {
+            document.getElementById('leaseModal').style.display = 'block';
+        }
+
+        function downloadLease() {
+            // In a real application, this would download the actual PDF
+            alert('Lease agreement PDF download started. The file will be saved to your Downloads folder.');
+        }
+
+        function viewLeaseOnline() {
+            // In a real application, this would open the lease in a new tab
+            alert('Opening lease agreement in new tab...');
+            // window.open('lease-agreement.pdf', '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!-- add-property.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add New Property</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- Page Header -->
+    <h1>Add New Property</h1>
+    <p>Use the form below to register a new rental property.</p>
+
+    <!-- Property Form -->
+    <form action="#" method="post" class="form-box">
+      
+      <!-- Property Name -->
+      <label for="propertyName">Property Name:</label>
+      <input type="text" id="propertyName" name="propertyName" required />
+
+      <!-- Location -->
+      <label for="location">Location:</label>
+      <input type="text" id="location" name="location" required />
+
+      <!-- Number of Units -->
+      <label for="units">Number of Units:</label>
+      <input type="number" id="units" name="units" min="1" required />
+
+      <!-- Monthly Rent Per Unit -->
+      <label for="rent">Monthly Rent (Ksh):</label>
+      <input type="number" id="rent" name="rent" min="0" required />
+
+      <!-- Amenities -->
+      <label for="amenities">Amenities (comma separated):</label>
+      <input type="text" id="amenities" name="amenities" placeholder="Water, Parking, WiFi" />
+
+      <!-- Upload Images -->
+      <label for="propertyImage">Upload Property Image:</label>
+      <input type="file" id="propertyImage" name="propertyImage" accept="image/*" />
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn">Add Property</button>
+    </form>
+
+    <!-- Back to Dashboard -->
+    <p><a href="dashboard.html">← Back to Dashboard</a></p>
+  </div>
+
+</body>
+</html>
+    <section class="recent-activity">
+      <h2>Recent Activity</h2>
+      <ul>
+        <li>New tenant added: John Doe</li>
+        <li>Maintenance request created for unit 101</li>
+        <li>Payment received for property Sunset Apartments</li>
+      </ul>
+    </section>
+
+  </main>

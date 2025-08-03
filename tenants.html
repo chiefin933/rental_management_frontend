@@ -1,0 +1,558 @@
+<!-- tenants.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tenants - Rental Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Additional styles for tenant cards */
+    .tenants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .tenant-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tenant-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .tenant-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .tenant-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .tenant-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .tenant-unit {
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    .tenant-content {
+      padding: 1.5rem;
+    }
+
+    .tenant-info {
+      margin-bottom: 1.5rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.75rem;
+    }
+
+    .info-icon {
+      width: 20px;
+      text-align: center;
+      color: #667eea;
+    }
+
+    .info-label {
+      font-weight: 500;
+      color: #4a5568;
+      min-width: 80px;
+    }
+
+    .info-value {
+      color: #2d3748;
+    }
+
+    .tenant-status {
+      margin-bottom: 1.5rem;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .status.active {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+
+    .status.inactive {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+
+    .status.pending {
+      background: #fef5e7;
+      color: #744210;
+    }
+
+    .tenant-lease {
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lease-title {
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .lease-dates {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: #718096;
+    }
+
+    .tenant-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn.small {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      width: auto;
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .btn.outline {
+      background: transparent;
+      border: 2px solid #667eea;
+      color: #667eea;
+    }
+
+    .btn.outline:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn.red {
+      background: #f56565;
+      color: white;
+    }
+
+    .btn.red:hover {
+      background: #e53e3e;
+    }
+
+    /* Sidebar styles */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 250px;
+      height: 100vh;
+      background: white;
+      box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+      padding: 2rem 0;
+      z-index: 1000;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      color: #667eea;
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 0.75rem 2rem;
+      color: #4a5568;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #667eea;
+      color: white;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 2rem;
+      min-height: 100vh;
+      background: #f7fafc;
+    }
+
+    .main-content header {
+      margin-bottom: 2rem;
+    }
+
+    .main-content h1 {
+      font-size: 2rem;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+      text-align: left;
+    }
+
+    .main-content p {
+      color: #718096;
+      text-align: left;
+    }
+
+    .actions {
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .actions .btn {
+      width: auto;
+      margin-bottom: 0;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #718096;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+      
+      .tenants-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <h2>🏠 RentalMS</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="tenants.html" class="active">Tenants</a></li>
+      <li><a href="lease.html">Leases</a></li>
+      <li><a href="payment.html">Payments</a></li>
+      <li><a href="maintenance.html">Maintenance</a></li>
+      <li><a href="reports.html">Reports</a></li>
+      <li><a href="profile.html">Settings</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main content area -->
+  <main class="main-content">
+    <header>
+      <h1>Tenants Management</h1>
+      <p>View and manage tenant records, lease details, and contact information.</p>
+    </header>
+
+    <!-- Statistics Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number">24</div>
+        <div class="stat-label">Total Tenants</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">18</div>
+        <div class="stat-label">Active Leases</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Pending Applications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Expiring Soon</div>
+      </div>
+    </div>
+
+    <!-- Actions Row -->
+    <div class="actions">
+      <a href="register-tenant.html" class="btn btn-primary">+ Add New Tenant</a>
+      <div class="search-box">
+        <input type="text" placeholder="Search tenants..." />
+      </div>
+    </div>
+
+    <!-- Tenants Grid -->
+    <div class="tenants-grid">
+      
+      <!-- Tenant 1 -->
+      <div class="tenant-card">
+        <div class="tenant-header">
+          <div class="tenant-avatar">JM</div>
+          <div class="tenant-name">Jane Muchoki</div>
+          <div class="tenant-unit">Block A - Unit 3</div>
+        </div>
+        <div class="tenant-content">
+          <div class="tenant-info">
+            <div class="info-row">
+              <span class="info-icon">📞</span>
+              <span class="info-label">Phone:</span>
+              <span class="info-value">0701 234 567</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">✉️</span>
+              <span class="info-label">Email:</span>
+              <span class="info-value">jane@example.com</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">💰</span>
+              <span class="info-label">Rent:</span>
+              <span class="info-value">KES 25,000</span>
+            </div>
+          </div>
+          
+          <div class="tenant-lease">
+            <div class="lease-title">📋 Lease Information</div>
+            <div class="lease-dates">
+              <span>Start: Jan 1, 2024</span>
+              <span>End: Dec 31, 2024</span>
+            </div>
+          </div>
+
+          <div class="tenant-status">
+            <span class="status active">Active</span>
+          </div>
+
+          <div class="tenant-actions">
+            <a href="#" class="btn btn-primary small">View</a>
+            <a href="#" class="btn outline small">Edit</a>
+            <a href="#" class="btn red small">Remove</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tenant 2 -->
+      <div class="tenant-card">
+        <div class="tenant-header">
+          <div class="tenant-avatar">JM</div>
+          <div class="tenant-name">John Mwangi</div>
+          <div class="tenant-unit">Block B - Unit 2</div>
+        </div>
+        <div class="tenant-content">
+          <div class="tenant-info">
+            <div class="info-row">
+              <span class="info-icon">📞</span>
+              <span class="info-label">Phone:</span>
+              <span class="info-value">0712 567 890</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">✉️</span>
+              <span class="info-label">Email:</span>
+              <span class="info-value">john@example.com</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">💰</span>
+              <span class="info-label">Rent:</span>
+              <span class="info-value">KES 30,000</span>
+            </div>
+          </div>
+          
+          <div class="tenant-lease">
+            <div class="lease-title">📋 Lease Information</div>
+            <div class="lease-dates">
+              <span>Start: May 10, 2023</span>
+              <span>End: May 9, 2024</span>
+            </div>
+          </div>
+
+          <div class="tenant-status">
+            <span class="status inactive">Inactive</span>
+          </div>
+
+          <div class="tenant-actions">
+            <a href="#" class="btn btn-primary small">View</a>
+            <a href="#" class="btn outline small">Edit</a>
+            <a href="#" class="btn red small">Remove</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tenant 3 -->
+      <div class="tenant-card">
+        <div class="tenant-header">
+          <div class="tenant-avatar">MK</div>
+          <div class="tenant-name">Mary Kamau</div>
+          <div class="tenant-unit">Block C - Unit 1</div>
+        </div>
+        <div class="tenant-content">
+          <div class="tenant-info">
+            <div class="info-row">
+              <span class="info-icon">📞</span>
+              <span class="info-label">Phone:</span>
+              <span class="info-value">0723 456 789</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">✉️</span>
+              <span class="info-label">Email:</span>
+              <span class="info-value">mary@example.com</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">💰</span>
+              <span class="info-label">Rent:</span>
+              <span class="info-value">KES 35,000</span>
+            </div>
+          </div>
+          
+          <div class="tenant-lease">
+            <div class="lease-title">📋 Lease Information</div>
+            <div class="lease-dates">
+              <span>Start: Mar 15, 2024</span>
+              <span>End: Mar 14, 2025</span>
+            </div>
+          </div>
+
+          <div class="tenant-status">
+            <span class="status active">Active</span>
+          </div>
+
+          <div class="tenant-actions">
+            <a href="#" class="btn btn-primary small">View</a>
+            <a href="#" class="btn outline small">Edit</a>
+            <a href="#" class="btn red small">Remove</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tenant 4 -->
+      <div class="tenant-card">
+        <div class="tenant-header">
+          <div class="tenant-avatar">PO</div>
+          <div class="tenant-name">Peter Ochieng</div>
+          <div class="tenant-unit">Block A - Unit 5</div>
+        </div>
+        <div class="tenant-content">
+          <div class="tenant-info">
+            <div class="info-row">
+              <span class="info-icon">📞</span>
+              <span class="info-label">Phone:</span>
+              <span class="info-value">0734 567 890</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">✉️</span>
+              <span class="info-label">Email:</span>
+              <span class="info-value">peter@example.com</span>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">💰</span>
+              <span class="info-label">Rent:</span>
+              <span class="info-value">KES 28,000</span>
+            </div>
+          </div>
+          
+          <div class="tenant-lease">
+            <div class="lease-title">📋 Lease Information</div>
+            <div class="lease-dates">
+              <span>Start: Jun 1, 2024</span>
+              <span>End: May 31, 2025</span>
+            </div>
+          </div>
+
+          <div class="tenant-status">
+            <span class="status pending">Pending</span>
+          </div>
+
+          <div class="tenant-actions">
+            <a href="#" class="btn btn-primary small">View</a>
+            <a href="#" class="btn outline small">Edit</a>
+            <a href="#" class="btn red small">Remove</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

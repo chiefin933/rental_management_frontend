@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NobleKeys - Accountant Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        .accountant-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .accountant-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .payment-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .payment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+        }
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .payment-table th,
+        .payment-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .payment-table th {
+            background-color: #f7fafc;
+            font-weight: 600;
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .status-paid {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+        .status-pending {
+            background-color: #fef5e7;
+            color: #c05621;
+        }
+        .status-overdue {
+            background-color: #fed7d7;
+            color: #c53030;
+        }
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        .btn-process {
+            background-color: #48bb78;
+            color: white;
+        }
+        .btn-process:hover {
+            background-color: #38a169;
+        }
+        .btn-remind {
+            background-color: #ed8936;
+            color: white;
+        }
+        .btn-remind:hover {
+            background-color: #dd6b20;
+        }
+        .btn-report {
+            background-color: #667eea;
+            color: white;
+        }
+        .btn-report:hover {
+            background-color: #5a67d8;
+        }
+        .financial-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .summary-item {
+            text-align: center;
+        }
+        .summary-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .summary-label {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="accountant-container">
+        <!-- Header -->
+        <div class="accountant-header">
+            <i class="fas fa-calculator" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+            <h1>💰 NobleKeys Accountant Dashboard</h1>
+            <p>Payment Processing & Financial Management</p>
+            <div style="margin-top: 1rem;">
+                <span id="welcomeMessage" style="color: #666; font-size: 0.9rem;"></span>
+                <a href="admin-login.html" style="margin-left: 1rem; color: #667eea; text-decoration: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Financial Summary -->
+        <div class="financial-summary">
+            <h2><i class="fas fa-chart-line"></i> Financial Overview</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-value">$45,750</div>
+                    <div class="summary-label">Monthly Revenue</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value">$8,200</div>
+                    <div class="summary-label">Pending Payments</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value">$2,100</div>
+                    <div class="summary-label">Overdue Amount</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value">94.2%</div>
+                    <div class="summary-label">Collection Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Management Grid -->
+        <div class="payment-grid">
+            <!-- Pending Payments -->
+            <div class="payment-card">
+                <i class="fas fa-clock payment-icon" style="color: #ed8936;"></i>
+                <h3>Pending Payments</h3>
+                <p>Review and process incoming payments</p>
+                
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>Tenant</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sarah Johnson</td>
+                            <td>$1,200</td>
+                            <td>Jan 31</td>
+                            <td><button class="action-btn btn-process">Process</button></td>
+                        </tr>
+                        <tr>
+                            <td>Mike Chen</td>
+                            <td>$950</td>
+                            <td>Feb 1</td>
+                            <td><button class="action-btn btn-process">Process</button></td>
+                        </tr>
+                        <tr>
+                            <td>Emily Davis</td>
+                            <td>$1,100</td>
+                            <td>Feb 2</td>
+                            <td><button class="action-btn btn-process">Process</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Overdue Payments -->
+            <div class="payment-card">
+                <i class="fas fa-exclamation-triangle payment-icon" style="color: #e53e3e;"></i>
+                <h3>Overdue Payments</h3>
+                <p>Payments requiring immediate attention</p>
+                
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>Tenant</th>
+                            <th>Amount</th>
+                            <th>Days Late</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John Smith</td>
+                            <td>$1,350</td>
+                            <td>5 days</td>
+                            <td><button class="action-btn btn-remind">Remind</button></td>
+                        </tr>
+                        <tr>
+                            <td>Lisa Wilson</td>
+                            <td>$750</td>
+                            <td>12 days</td>
+                            <td><button class="action-btn btn-remind">Remind</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="payment-card">
+                <i class="fas fa-check-circle payment-icon" style="color: #38a169;"></i>
+                <h3>Recent Transactions</h3>
+                <p>Successfully processed payments</p>
+                
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>Tenant</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>David Brown</td>
+                            <td>$1,200</td>
+                            <td>Jan 28</td>
+                            <td><span class="status-badge status-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>Anna Garcia</td>
+                            <td>$875</td>
+                            <td>Jan 27</td>
+                            <td><span class="status-badge status-paid">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tom Anderson</td>
+                            <td>$1,050</td>
+                            <td>Jan 26</td>
+                            <td><span class="status-badge status-paid">Paid</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-card">
+                <i class="fas fa-credit-card payment-icon" style="color: #667eea;"></i>
+                <h3>Payment Methods</h3>
+                <p>Configure and manage payment options</p>
+                
+                <div style="margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 1rem; background: #f7fafc; border-radius: 8px;">
+                        <div>
+                            <strong>Online Banking</strong>
+                            <div style="color: #666; font-size: 0.9rem;">Direct bank transfers</div>
+                        </div>
+                        <span class="status-badge status-paid">Active</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 1rem; background: #f7fafc; border-radius: 8px;">
+                        <div>
+                            <strong>Credit/Debit Cards</strong>
+                            <div style="color: #666; font-size: 0.9rem;">Visa, MasterCard, Amex</div>
+                        </div>
+                        <span class="status-badge status-paid">Active</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #f7fafc; border-radius: 8px;">
+                        <div>
+                            <strong>Digital Wallets</strong>
+                            <div style="color: #666; font-size: 0.9rem;">PayPal, Apple Pay, Google Pay</div>
+                        </div>
+                        <span class="status-badge status-paid">Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Reports -->
+            <div class="payment-card">
+                <i class="fas fa-chart-bar payment-icon" style="color: #805ad5;"></i>
+                <h3>Financial Reports</h3>
+                <p>Generate and export financial data</p>
+                
+                <div class="quick-actions">
+                    <button class="action-btn btn-report" onclick="generatePaymentReport()">
+                        <i class="fas fa-file-excel"></i> Payment Report
+                    </button>
+                    <button class="action-btn btn-report" onclick="generateCollectionReport()">
+                        <i class="fas fa-chart-pie"></i> Collection Report
+                    </button>
+                    <button class="action-btn btn-report" onclick="generateTaxReport()">
+                        <i class="fas fa-receipt"></i> Tax Report
+                    </button>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0;">
+                    <h4>Quick Stats</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #38a169;">87</div>
+                            <div style="color: #666; font-size: 0.9rem;">Payments This Month</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;">$53,920</div>
+                            <div style="color: #666; font-size: 0.9rem;">Total Processed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tenant Communication -->
+            <div class="payment-card">
+                <i class="fas fa-envelope payment-icon" style="color: #38b2ac;"></i>
+                <h3>Tenant Communication</h3>
+                <p>Send payment reminders and notifications</p>
+                
+                <div class="quick-actions">
+                    <button class="action-btn btn-remind" onclick="sendPaymentReminders()">
+                        <i class="fas fa-bell"></i> Send Reminders
+                    </button>
+                    <button class="action-btn btn-remind" onclick="sendReceiptNotifications()">
+                        <i class="fas fa-receipt"></i> Send Receipts
+                    </button>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding: 1rem; background: #f0fff4; border-radius: 8px; border-left: 4px solid #38a169;">
+                    <strong>Recent Activity</strong>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #666;">
+                        • Payment reminder sent to 3 tenants<br>
+                        • Receipt notifications sent to 12 tenants<br>
+                        • Overdue notice sent to 2 tenants
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is authorized
+        document.addEventListener('DOMContentLoaded', function() {
+            const userRole = localStorage.getItem('userRole');
+            const userFullName = localStorage.getItem('userFullName');
+            const username = localStorage.getItem('username');
+            
+            if (userRole !== 'accountant') {
+                alert('Access denied. This page is for accountants only.');
+                window.location.href = 'admin-login.html';
+                return;
+            }
+            
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            if (welcomeMessage) {
+                welcomeMessage.textContent = `Welcome back, ${userFullName || username}!`;
+            }
+        });
+
+        // Payment processing functions
+        function processPayment(tenant, amount) {
+            if (confirm(`Process payment of ${amount} from ${tenant}?`)) {
+                alert(`Payment processed successfully for ${tenant}!`);
+                // In a real app, this would update the database
+            }
+        }
+
+        function sendPaymentReminder(tenant) {
+            if (confirm(`Send payment reminder to ${tenant}?`)) {
+                alert(`Payment reminder sent to ${tenant}!`);
+            }
+        }
+
+        // Add event listeners to process buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const processButtons = document.querySelectorAll('.btn-process');
+            processButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const tenant = row.cells[0].textContent;
+                    const amount = row.cells[1].textContent;
+                    processPayment(tenant, amount);
+                });
+            });
+
+            const remindButtons = document.querySelectorAll('.btn-remind');
+            remindButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const tenant = row.cells[0].textContent;
+                    sendPaymentReminder(tenant);
+                });
+            });
+        });
+
+        // Report generation functions
+        function generatePaymentReport() {
+            const wb = XLSX.utils.book_new();
+            
+            // Payment Summary
+            const summaryData = [
+                ['NobleKeys Payment Report', '', '', ''],
+                ['Generated on:', new Date().toLocaleDateString(), '', ''],
+                ['', '', '', ''],
+                ['Financial Summary', '', '', ''],
+                ['Monthly Revenue', '$45,750', '', ''],
+                ['Pending Payments', '$8,200', '', ''],
+                ['Overdue Amount', '$2,100', '', ''],
+                ['Collection Rate', '94.2%', '', ''],
+                ['', '', '', ''],
+                ['Detailed Payments', '', '', ''],
+                ['Tenant Name', 'Amount', 'Due Date', 'Status'],
+                ['Sarah Johnson', '$1,200', 'Jan 31', 'Pending'],
+                ['Mike Chen', '$950', 'Feb 1', 'Pending'],
+                ['Emily Davis', '$1,100', 'Feb 2', 'Pending'],
+                ['John Smith', '$1,350', 'Jan 26', 'Overdue'],
+                ['Lisa Wilson', '$750', 'Jan 19', 'Overdue'],
+                ['David Brown', '$1,200', 'Jan 28', 'Paid'],
+                ['Anna Garcia', '$875', 'Jan 27', 'Paid'],
+                ['Tom Anderson', '$1,050', 'Jan 26', 'Paid']
+            ];
+            
+            const ws = XLSX.utils.aoa_to_sheet(summaryData);
+            XLSX.utils.book_append_sheet(wb, ws, 'Payment Report');
+            
+            const filename = `NobleKeys_Payment_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, filename);
+        }
+
+        function generateCollectionReport() {
+            const wb = XLSX.utils.book_new();
+            
+            const collectionData = [
+                ['NobleKeys Collection Report', '', '', ''],
+                ['Generated on:', new Date().toLocaleDateString(), '', ''],
+                ['', '', '', ''],
+                ['Collection Statistics', '', '', ''],
+                ['Total Units', '45', '', ''],
+                ['Occupied Units', '42', '', ''],
+                ['Payments Collected', '87', '', ''],
+                ['Collection Rate', '94.2%', '', ''],
+                ['Average Days to Payment', '2.3', '', ''],
+                ['', '', '', ''],
+                ['Monthly Collection Breakdown', '', '', ''],
+                ['Month', 'Expected', 'Collected', 'Rate'],
+                ['January 2024', '$47,850', '$45,750', '95.6%'],
+                ['December 2023', '$47,850', '$46,200', '96.6%'],
+                ['November 2023', '$47,850', '$44,800', '93.6%']
+            ];
+            
+            const ws = XLSX.utils.aoa_to_sheet(collectionData);
+            XLSX.utils.book_append_sheet(wb, ws, 'Collection Report');
+            
+            const filename = `NobleKeys_Collection_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, filename);
+        }
+
+        function generateTaxReport() {
+            const wb = XLSX.utils.book_new();
+            
+            const taxData = [
+                ['NobleKeys Tax Report', '', '', ''],
+                ['Generated on:', new Date().toLocaleDateString(), '', ''],
+                ['Tax Year:', '2024', '', ''],
+                ['', '', '', ''],
+                ['Revenue Summary', '', '', ''],
+                ['Rental Income', '$574,200', '', ''],
+                ['Late Fees', '$3,450', '', ''],
+                ['Pet Fees', '$8,400', '', ''],
+                ['Parking Fees', '$12,600', '', ''],
+                ['Total Revenue', '$598,650', '', ''],
+                ['', '', '', ''],
+                ['Deductible Expenses', '', '', ''],
+                ['Property Maintenance', '$45,200', '', ''],
+                ['Property Management', '$35,900', '', ''],
+                ['Insurance', '$18,500', '', ''],
+                ['Property Taxes', '$28,700', '', ''],
+                ['Utilities', '$12,300', '', ''],
+                ['Total Expenses', '$140,600', '', ''],
+                ['', '', '', ''],
+                ['Net Income', '$458,050', '', '']
+            ];
+            
+            const ws = XLSX.utils.aoa_to_sheet(taxData);
+            XLSX.utils.book_append_sheet(wb, ws, 'Tax Report');
+            
+            const filename = `NobleKeys_Tax_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, filename);
+        }
+
+        function sendPaymentReminders() {
+            if (confirm('Send payment reminders to all tenants with pending payments?')) {
+                alert('Payment reminders sent to 3 tenants with pending payments!');
+            }
+        }
+
+        function sendReceiptNotifications() {
+            if (confirm('Send receipt notifications to all tenants with recent payments?')) {
+                alert('Receipt notifications sent to 12 tenants!');
+            }
+        }
+    </script>
+</body>
+</html>

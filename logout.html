@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - NobleKeys</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .logout-container {
+            max-width: 500px;
+            margin: 5rem auto;
+            padding: 0 1rem;
+            text-align: center;
+        }
+        .logout-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 3rem 2rem;
+        }
+        .logout-icon {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .countdown {
+            font-size: 1.2rem;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-container">
+        <div class="logout-card">
+            <i class="fas fa-sign-out-alt logout-icon"></i>
+            <h1>Logging Out...</h1>
+            <p>You have been successfully logged out of your NobleKeys account.</p>
+            <div class="countdown">
+                Redirecting to login page in <span id="countdownTimer">5</span> seconds...
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="login.html" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login Again
+                </a>
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Go Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Clear user session data
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('userProfile');
+        localStorage.removeItem('isLoggedIn');
+        sessionStorage.clear();
+
+        // Countdown timer
+        let countdown = 5;
+        const timer = setInterval(() => {
+            countdown--;
+            document.getElementById('countdownTimer').textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(timer);
+                window.location.href = 'login.html';
+            }
+        }, 1000);
+
+        // Prevent back button after logout
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function() {
+            window.history.go(1);
+        };
+    </script>
+</body>
+</html>

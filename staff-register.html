@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NobleKeys - Staff Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .register-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .role-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .role-card {
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .role-card:hover {
+            border-color: #667eea;
+            background-color: #f7fafc;
+        }
+        .role-card.selected {
+            border-color: #667eea;
+            background-color: #edf2f7;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .role-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .role-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .role-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .strength-weak { color: #e53e3e; }
+        .strength-medium { color: #ed8936; }
+        .strength-strong { color: #38a169; }
+        .alert {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .alert-success {
+            background-color: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        .alert-error {
+            background-color: #fed7d7;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="text-center mb-3">
+            <i class="fas fa-user-plus" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+            <h1>👥 NobleKeys Staff Registration</h1>
+            <p>Create an account for Rental Managers and Accountants</p>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <form id="staffRegisterForm">
+            <!-- Role Selection -->
+            <div class="form-group">
+                <label><i class="fas fa-user-tag"></i> Select Your Role</label>
+                <div class="role-selection">
+                    <div class="role-card" data-role="manager">
+                        <i class="fas fa-user-tie role-icon" style="color: #667eea;"></i>
+                        <div class="role-title">Rental Manager</div>
+                        <div class="role-description">Manage properties, tenants, and overall operations</div>
+                    </div>
+                    <div class="role-card" data-role="accountant">
+                        <i class="fas fa-calculator role-icon" style="color: #38a169;"></i>
+                        <div class="role-title">Accountant</div>
+                        <div class="role-description">Handle payments, financial reports, and accounting</div>
+                    </div>
+                </div>
+                <input type="hidden" id="selectedRole" name="role" required>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">
+                        <i class="fas fa-user"></i> First Name
+                    </label>
+                    <input type="text" id="firstName" name="firstName" required 
+                           placeholder="Enter first name">
+                </div>
+                <div class="form-group">
+                    <label for="lastName">
+                        <i class="fas fa-user"></i> Last Name
+                    </label>
+                    <input type="text" id="lastName" name="lastName" required 
+                           placeholder="Enter last name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i> Email Address
+                </label>
+                <input type="email" id="email" name="email" required 
+                       placeholder="Enter email address">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">
+                    <i class="fas fa-phone"></i> Phone Number
+                </label>
+                <input type="tel" id="phone" name="phone" required 
+                       placeholder="Enter phone number">
+            </div>
+
+            <!-- Account Information -->
+            <div class="form-group">
+                <label for="username">
+                    <i class="fas fa-user-circle"></i> Username
+                </label>
+                <input type="text" id="username" name="username" required 
+                       placeholder="Choose a username" minlength="4">
+                <small style="color: #666;">Username must be at least 4 characters</small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i> Password
+                </label>
+                <input type="password" id="password" name="password" required 
+                       placeholder="Create a strong password" minlength="8">
+                <div id="passwordStrength" class="password-strength"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">
+                    <i class="fas fa-lock"></i> Confirm Password
+                </label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required 
+                       placeholder="Confirm your password">
+            </div>
+
+            <!-- Employee ID (Optional) -->
+            <div class="form-group">
+                <label for="employeeId">
+                    <i class="fas fa-id-badge"></i> Employee ID (Optional)
+                </label>
+                <input type="text" id="employeeId" name="employeeId" 
+                       placeholder="Enter employee ID if applicable">
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="agreeTerms" required style="width: auto; margin-right: 0.5rem;">
+                    I agree to the <a href="#" style="color: #667eea;">Terms of Service</a> and 
+                    <a href="#" style="color: #667eea;">Privacy Policy</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Create Staff Account
+            </button>
+        </form>
+
+        <div class="text-center" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0;">
+            <p style="color: #718096; font-size: 0.9rem;">
+                Already have an account?
+                <a href="admin-login.html" style="color: #667eea; text-decoration: none;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </a>
+            </p>
+            <a href="index.html" class="link-muted">
+                <i class="fas fa-arrow-left"></i> Back to Tenant Portal
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Role selection functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleCards = document.querySelectorAll('.role-card');
+            const selectedRoleInput = document.getElementById('selectedRole');
+
+            roleCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all cards
+                    roleCards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Set the hidden input value
+                    selectedRoleInput.value = this.dataset.role;
+                });
+            });
+        });
+
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthDiv = document.getElementById('passwordStrength');
+            
+            let strength = 0;
+            let feedback = [];
+
+            // Length check
+            if (password.length >= 8) strength++;
+            else feedback.push('At least 8 characters');
+
+            // Uppercase check
+            if (/[A-Z]/.test(password)) strength++;
+            else feedback.push('One uppercase letter');
+
+            // Lowercase check
+            if (/[a-z]/.test(password)) strength++;
+            else feedback.push('One lowercase letter');
+
+            // Number check
+            if (/\d/.test(password)) strength++;
+            else feedback.push('One number');
+
+            // Special character check
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength++;
+            else feedback.push('One special character');
+
+            // Display strength
+            if (strength < 3) {
+                strengthDiv.className = 'password-strength strength-weak';
+                strengthDiv.textContent = 'Weak password. Missing: ' + feedback.join(', ');
+            } else if (strength < 5) {
+                strengthDiv.className = 'password-strength strength-medium';
+                strengthDiv.textContent = 'Medium strength. Missing: ' + feedback.join(', ');
+            } else {
+                strengthDiv.className = 'password-strength strength-strong';
+                strengthDiv.textContent = 'Strong password!';
+            }
+        });
+
+        // Form submission
+        document.getElementById('staffRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            // Validation
+            if (!data.role) {
+                showAlert('Please select your role (Rental Manager or Accountant)', 'error');
+                return;
+            }
+
+            if (data.password !== data.confirmPassword) {
+                showAlert('Passwords do not match', 'error');
+                return;
+            }
+
+            if (data.password.length < 8) {
+                showAlert('Password must be at least 8 characters long', 'error');
+                return;
+            }
+
+            // Check if username already exists
+            const existingUsers = JSON.parse(localStorage.getItem('staffUsers') || '[]');
+            if (existingUsers.some(user => user.username === data.username)) {
+                showAlert('Username already exists. Please choose a different username.', 'error');
+                return;
+            }
+
+            // Prepare staff registration data
+            // Format phone number to international format (example: add +254 if missing)
+            let formattedPhone = data.phone;
+            if (!formattedPhone.startsWith('+')) {
+                // Example: add +254 prefix if phone starts with 0
+                if (formattedPhone.startsWith('0')) {
+                    formattedPhone = '+254' + formattedPhone.substring(1);
+                } else {
+                    formattedPhone = '+' + formattedPhone;
+                }
+            }
+            const staffData = {
+                firstName: data.firstName,
+                lastName: data.lastName,
+                email: data.email,
+                username: data.username,
+                password: data.password,
+                role: data.role,
+                phone: formattedPhone,
+                employeeId: data.employeeId || undefined
+            };
+
+            // Show loading state
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitBtn.disabled = true;
+
+            // Send staff registration request to NobleKeys backend
+            fetch('http://localhost:5000/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(staffData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showAlert('Staff account created successfully! Redirecting to login...', 'success');
+                    
+                    // Clear form
+                    this.reset();
+                    document.querySelectorAll('.role-card').forEach(card => card.classList.remove('selected'));
+                    document.getElementById('selectedRole').value = '';
+                    document.getElementById('passwordStrength').textContent = '';
+                    
+                    // Redirect to login after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'admin-login.html';
+                    }, 2000);
+                } else {
+                    showAlert('Registration failed: ' + (data.message || 'Unknown error'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Staff registration error:', error);
+                showAlert('Registration failed: Network error. Please check if the backend server is running.', 'error');
+            })
+            .finally(() => {
+                // Restore button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        });
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `
+                <strong><i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i></strong>
+                ${message}
+            `;
+            
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alertDiv);
+
+            // Auto-remove alert after 5 seconds
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

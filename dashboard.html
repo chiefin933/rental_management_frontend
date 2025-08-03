@@ -1,0 +1,232 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Dashboard - Rental System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">🏠 Tenant Portal</a>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="rent.html">Rent Details</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="lease.html">Lease</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="notifications.html">Notifications</a></li>
+                <li><a href="maintenance.html">Maintenance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="logout.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="text-center mb-3">
+            <h1 id="welcomeMessage">Welcome Back!</h1>
+            <p>Here's your rental overview and quick actions.</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-3 mb-3">
+            <div class="card text-center">
+                <i class="fas fa-home" style="font-size: 2rem; color: #667eea; margin-bottom: 0.5rem;"></i>
+                <h3>Unit 4B</h3>
+                <p class="link-muted">Apartment Complex A</p>
+                <span class="status status-active">Active Lease</span>
+            </div>
+            
+            <div class="card text-center">
+                <i class="fas fa-dollar-sign" style="font-size: 2rem; color: #48bb78; margin-bottom: 0.5rem;"></i>
+                <h3>$1,200</h3>
+                <p class="link-muted">Monthly Rent</p>
+                <span class="status status-active">Paid</span>
+            </div>
+            
+            <div class="card text-center">
+                <i class="fas fa-calendar" style="font-size: 2rem; color: #f56565; margin-bottom: 0.5rem;"></i>
+                <h3>Jan 1, 2025</h3>
+                <p class="link-muted">Next Due Date</p>
+                <span class="status status-pending">Upcoming</span>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3><i class="fas fa-credit-card"></i> Quick Payment</h3>
+            </div>
+            <div class="grid grid-2">
+                <div>
+                    <h4>Current Balance Due</h4>
+                    <h2 style="color: #f56565; margin: 0.5rem 0;">$1,200.00</h2>
+                    <p class="link-muted">Due: January 1, 2025 (5 days remaining)</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="payment.html" class="btn btn-primary">
+                            <i class="fas fa-credit-card"></i> Pay Now
+                        </a>
+                        <button class="btn btn-secondary" onclick="showQuickPayment()">
+                            <i class="fas fa-bolt"></i> Quick Pay
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <h4>Payment Methods</h4>
+                    <div style="margin: 1rem 0;">
+                        <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                            <i class="fas fa-credit-card" style="margin-right: 0.5rem; color: #667eea;"></i>
+                            <span>**** **** **** 1234</span>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                            <i class="fas fa-university" style="margin-right: 0.5rem; color: #48bb78;"></i>
+                            <span>Bank Transfer Available</span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fab fa-paypal" style="margin-right: 0.5rem; color: #0070ba;"></i>
+                            <span>PayPal Connected</span>
+                        </div>
+                    </div>
+                    <a href="payment.html" class="btn btn-sm btn-secondary">
+                        <i class="fas fa-cog"></i> Manage Payment Methods
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                </div>
+                <div class="grid grid-2">
+                    <a href="rent.html" class="btn btn-primary">
+                        <i class="fas fa-dollar-sign"></i> View Rent Details
+                    </a>
+                    <a href="maintenance.html" class="btn btn-secondary">
+                        <i class="fas fa-tools"></i> Request Maintenance
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Contact Manager
+                    </a>
+                    <a href="lease.html" class="btn btn-secondary">
+                        <i class="fas fa-file-contract"></i> View Lease
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-bell"></i> Recent Notifications</h3>
+                </div>
+                <div class="alert alert-info">
+                    <strong>Rent Reminder:</strong> Your rent is due in 5 days (Jan 1, 2025)
+                </div>
+                <div class="alert alert-success">
+                    <strong>Maintenance Update:</strong> Your AC repair has been completed
+                </div>
+                <div class="alert alert-warning">
+                    <strong>Building Notice:</strong> Scheduled maintenance on Dec 30
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Activity</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dec 1, 2024</td>
+                        <td>Rent Payment</td>
+                        <td><span class="status status-active">Completed</span></td>
+                        <td>$1,200.00</td>
+                    </tr>
+                    <tr>
+                        <td>Nov 15, 2024</td>
+                        <td>Maintenance Request</td>
+                        <td><span class="status status-active">Resolved</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Nov 1, 2024</td>
+                        <td>Rent Payment</td>
+                        <td><span class="status status-active">Completed</span></td>
+                        <td>$1,200.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quick Payment Modal -->
+    <div id="quickPaymentModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 8px; max-width: 400px; width: 90%;">
+            <h3><i class="fas fa-bolt"></i> Quick Payment</h3>
+            <p>Pay your rent of <strong>$1,200.00</strong> using your saved payment method.</p>
+            <div style="margin: 1rem 0;">
+                <div style="display: flex; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 4px;">
+                    <i class="fas fa-credit-card" style="margin-right: 0.5rem; color: #667eea;"></i>
+                    <span>**** **** **** 1234</span>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="processQuickPayment()">
+                    <i class="fas fa-lock"></i> Pay $1,200.00
+                </button>
+                <button class="btn btn-secondary" onclick="closeQuickPayment()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showQuickPayment() {
+            document.getElementById('quickPaymentModal').style.display = 'block';
+        }
+
+        function closeQuickPayment() {
+            document.getElementById('quickPaymentModal').style.display = 'none';
+        }
+
+        function processQuickPayment() {
+            const button = event.target;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                alert('Payment processed successfully! You will receive a confirmation email shortly.');
+                closeQuickPayment();
+                // Update the payment status on the dashboard
+                location.reload();
+            }, 2000);
+        }
+
+        // Load user data and update welcome message
+        document.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('currentUser');
+            if (userData) {
+                const user = JSON.parse(userData);
+                document.getElementById('welcomeMessage').textContent = `Welcome Back, ${user.name}!`;
+            }
+        });
+    </script>
+</body>
+</html>
